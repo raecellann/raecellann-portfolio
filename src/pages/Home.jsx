@@ -3,6 +3,7 @@ import "../styles/Home.css";
 import Switch from "../components/button";
 import Skill from "../components/Skill";
 import { FaFacebookF, FaGithub, FaLinkedinIn, FaEnvelope, FaFilePdf, FaArrowUp, FaBars, FaTimes } from "react-icons/fa";
+import { SiWebflow } from "react-icons/si";
 import emailjs from '@emailjs/browser';
 import darkSvg from "../assets/HELLO! I’M-darkmode.svg";
 import lightSvg from "../assets/HELLO! I’M-lightmode.svg";
@@ -11,7 +12,12 @@ import galvezLightSvg from "../assets/GALVEZ-lightmode.svg";
 import raecellLightSvg from "../assets/RAECELL-ANN-lightmode.svg";
 import raecelldarkSvg from "../assets/RAECELL-ANN-darkmode.svg";
 import profilePic from "../assets/picture.png"; // adjust path if needed
-import resumePdf from "../assets/RAECELL ANN GALVEZ - RESUME.pdf";
+import resumePdf from "../assets/Raecell Ann Galvez-Resume.pdf";
+const planetOwlImages = [
+  "https://res.cloudinary.com/diws5bcu6/image/upload/v1796407390/a12b8861-628c-4f9c-ba83-df488f5574d4.png",
+  "https://res.cloudinary.com/diws5bcu6/image/upload/v1796407484/4b7beb49-4c09-4563-b433-beabad42b921.png",
+  "https://res.cloudinary.com/diws5bcu6/image/upload/v1796407447/2b787f7c-3811-4cbf-b26f-5cd051597e4c.png"
+];
 const minicellImage = "https://res.cloudinary.com/diws5bcu6/image/upload/v1776228809/Minicell_y05aip.png";
 const minicell2Image = "https://res.cloudinary.com/diws5bcu6/image/upload/v1776228810/Minicell2_ovpfyn.png";
 const minicell3Image = "https://res.cloudinary.com/diws5bcu6/image/upload/v1776228810/Minicell3_m7mzs5.png";
@@ -54,7 +60,7 @@ const projects = [
   {
     title: "Minicell",
     subtitle: "E-Commerce Clothing Line Website",
-    description: "A modern e-commerce platform for clothing sales with user authentication, shopping cart, and payment integration.",
+    description: "Clothing e-commerce site with customer accounts, a shopping cart, and checkout.",
     technologies: ["Node.js", "MySQL", "Figma", "HTML", "CSS", "JavaScript", "Bootstrap", "Vite"],
     images: [minicellImage, minicell2Image, minicell3Image],
     link: "https://www.figma.com/proto/wLFVGNobTR4Opc2jWdT6vQ/SOFTENG-ECOMMERCE?node-id=0-1&t=3aUGIveq2vDZiEhy-1",
@@ -63,7 +69,7 @@ const projects = [
   {
     title: "ImmacuLearn",
     subtitle: "Online Collaborative Application",
-    description: "An educational platform enabling real-time collaboration between students and teachers with interactive features.",
+    description: "Collaborative learning app with interactive tools for students and teachers.",
     technologies: ["ReactJS", "Supabase", "MySQL", "Socket.io", "Figma", "Vite"],
     images: [ImmaculearnImage, Immaculearn1, Immaculearn2, Immaculearn3],
     link: "https://immaculearn.online/",
@@ -72,7 +78,7 @@ const projects = [
   {
     title: "Communiqué",
     subtitle: "Social Media Website",
-    description: "A social networking platform with posting, commenting, and real-time messaging capabilities.",
+    description: "Social platform for posts, comments, and real-time messaging.",
     technologies: ["ReactJS", "Node.js", "MySQL", "Socket.io", "HTML", "CSS", "JavaScript", "Vite"],
     images: [CommuniqueImage, Communique1Image, Communique2Image],
     link: "https://www.figma.com/proto/P8dPwhOEj1HgYpbAjT1P2M/COMMUNIQUE?node-id=0-1&t=BEEumZfzwUHuxOIi-1",
@@ -81,7 +87,7 @@ const projects = [
   {
     title: "Lucky Mo To",
     subtitle: "Minute Lotto Website",
-    description: "A lottery gaming platform with automated number generation and user account management.",
+    description: "Minute-lotto platform with number generation and user accounts.",
     technologies: ["ReactJS", "HTML", "CSS", "Socket.io", "Dockerfile", "Vite"],
     images: [LuckymotoImage, Luckymoto1Image, Luckymoto2Image, Luckymoto3Image],
     link: "https://www.figma.com/proto/zWxTc3bit2i9Sgc4pQCIr7/LUCKY-MO-TO--MINUTE-LOTTO-?node-id=1-158&t=1kyReiH0NAOsX8OB-1",
@@ -90,7 +96,7 @@ const projects = [
   {
     title: "Infonova",
     subtitle: "Search Engine for Articles",
-    description: "A specialized search engine for finding and categorizing academic and research articles.",
+    description: "Search engine for academic and research articles.",
     technologies: ["Python", "React", "HTML", "CSS", "JavaScript", "Bootstrap", "Vite"],
     images: [InfonvaImage, Infonova1Image, Infonova2Image],
     github: "https://github.com/raecellann/Infonova.git"
@@ -98,7 +104,7 @@ const projects = [
   {
     title: "Collaborative Canvas",
     subtitle: "Real-time Drawing Application",
-    description: "A collaborative drawing tool where multiple users can create art together in real-time.",
+    description: "Real-time drawing app for collaborative artwork.",
     technologies: ["HTML", "CSS", "JavaScript", "Socket.io", "Vite"],
     images: [CollabCanvasImage, CollabCanvas1Image],
     github: "https://github.com/raecellann/Collaborative-Canvas"
@@ -106,7 +112,7 @@ const projects = [
   {
     title: "Fake News Detector",
     subtitle: "NLP-based News Classification System",
-    description: "An AI-powered system that analyzes and classifies news articles as real or fake using machine learning.",
+    description: "NLP tool that classifies news articles as real or fake.",
     technologies: ["Python", "NLTK", "Pickle", "HTML", "CSS", "JavaScript"],
     images: [FakeNewsDetectorImage, FakeNewsDetector1Image, FakeNewsDetector2Image],
     github: "https://github.com/raecellann/NLP-Projects/tree/main/Fake%20News%20Detector"
@@ -114,7 +120,7 @@ const projects = [
   {
     title: "New York Times Clone",
     subtitle: "News Website Replica",
-    description: "A responsive news website clone featuring modern design, article categorization, and dynamic content management.",
+    description: "Responsive news-site replica with categorized articles.",
     technologies: ["JavaScript", "HTML", "CSS"],
     images: [newYork1Image, newYork2Image],
     github: "https://github.com/raecellann/new-york-times_clone/tree/main"
@@ -122,7 +128,7 @@ const projects = [
   {
     title: "Jejemon Translator",
     subtitle: "Text Translation Tool",
-    description: "A fun translation tool that converts regular text to Jejemon language and vice versa with real-time conversion.",
+    description: "Converts text between standard English and Jejemon.",
     technologies: ["Python", "Tkinter"],
     images: [jejemonImage, jejemon1Image, jejemon2Image],
     github: "https://github.com/raecellann/NLP-Projects/tree/main/Jejemon%20Translator"
@@ -611,7 +617,7 @@ return (
           </div>
           <div className="info-item">
             <span className="info-label">Experience</span>
-            <span className="info-value">Internship & School Projects</span>
+            <span className="info-value">Shopify Developer (7 mos.)</span>
           </div>
           <div className="info-item">
             <span className="info-label">Specialty</span>
@@ -652,10 +658,6 @@ return (
                   <span>CSS</span>
                 </div>
                 <div className="skill-item">
-                  <i className="fab fa-js skill-icon"></i>
-                  <span>JavaScript</span>
-                </div>
-                <div className="skill-item">
                   <i className="fab fa-react skill-icon"></i>
                   <span>ReactJS</span>
                 </div>
@@ -679,6 +681,10 @@ return (
                 <div className="skill-item">
                   <i className="fab fa-python skill-icon"></i>
                   <span>Python</span>
+                </div>
+                <div className="skill-item">
+                  <i className="fab fa-js skill-icon"></i>
+                  <span>JavaScript</span>
                 </div>
               </div>
               <p className="category-description">
@@ -718,11 +724,15 @@ return (
                   <i className="fas fa-cloud skill-icon"></i>
                   <span>Cloudinary</span>
                 </div>
+                <div className="skill-item">
+                  <SiWebflow className="skill-icon" aria-hidden="true" />
+                  <span>Webflow</span>
+                </div>
               </div>
             </div>
-            <div className="skill-category">
+            <div className="skill-category ai-tools-category">
               <h4 className="category-title">AI Tools</h4>
-              <div className="category-skills">
+              <div className="category-skills ai-tools-skills">
                 <div className="skill-item">
                   <img src={chatgptIcon} alt="ChatGPT" className="skill-icon" />
                   <span>ChatGPT</span>
@@ -753,7 +763,7 @@ return (
         </section>
         <div className="description-container reveal">
             <p className="skills-description">
-              I'm a Computer Science graduate and Front-End Web Developer passionate about creating responsive, user-friendly websites and digital experiences. I specialize in <strong>React, JavaScript, HTML, CSS, Tailwind CSS, and Shopify Liquid</strong>, building modern web applications and e-commerce storefronts that combine clean design with strong functionality. I enjoy solving real-world problems through thoughtful UI/UX, performance optimization, and continuous learning to deliver meaningful digital solutions.
+              Computer Science graduate with experience in front-end web development and Shopify. Passionate about building responsive, user-friendly websites and creating clean, intuitive UI/UX experiences using JavaScript and modern web technologies.
             </p>
           </div>
 
@@ -769,11 +779,19 @@ return (
                 <div className="experience-content">
                   <div className="experience-header">
                     <div className="experience-title-section">
-                      <h4 className="experience-position">Shopify Front-End Web Developer</h4>
+                      <h4 className="experience-position">Software Developer (Shopify-Focused)</h4>
                       <div className="experience-company-date">
-                        <h5 className="experience-company">Freelance</h5>
+                        <h5 className="experience-company">Planet Owl (Work from Home)</h5>
                         <h6 className="experience-date">May 2026 - Present</h6>
                       </div>
+                    </div>
+                    <div className="project-image-container">
+                      <img
+                        src={planetOwlImages[0]}
+                        alt="HVACMore Shopify storefront"
+                        className="project-image"
+                        onClick={() => handleImageClick(planetOwlImages)}
+                      />
                     </div>
                   </div>
                   
@@ -781,8 +799,14 @@ return (
                   <div className="experience-project">
                     <h5 className="project-name">Shopify E-Commerce Development</h5>
                     <div className="project-details">
+                      <p className="project-link">
+                        <strong>Project Website:</strong>{" "}
+                        <a href="https://hvacmore.com/" target="_blank" rel="noopener noreferrer">
+                          https://hvacmore.com/
+                        </a>
+                      </p>
                       <p className="project-description">
-                        <strong>Shopify Theme Development:</strong> As a Shopify Front-End Web Developer, I specialize in building responsive, high-performing e-commerce storefronts that deliver seamless user experiences. I customize Shopify themes using Liquid, HTML, CSS, and JavaScript, optimize website performance and SEO, and create modern, user-friendly interfaces tailored to business needs.
+                        <strong>Shopify Development:</strong> Customized Shopify themes, managed products and bundles, integrated third-party apps, and improved storefront performance and SEO.
                       </p>
                       <div className="project-technologies">
                         <span className="tech-tag">Liquid</span>
@@ -819,13 +843,13 @@ return (
                     <h5 className="project-name">8Con Enrollment System</h5>
                     <div className="project-details">
                       <p className="project-description">
-                        <strong>Web Development:</strong> Built functional web pages from design mockups using HTML5 and CSS. Added interactive features and ensured the site worked across different browsers while maintaining visual consistency.
+                        <strong>Web Development:</strong> Built pages from mockups using JavaScript, HTML, and CSS.
                       </p>
                       <p className="project-description">
-                        <strong>UI/UX Design:</strong> Improved the enrollment system interface for better user flow and accessibility. Created clear navigation patterns and conducted user testing to validate design improvements.
+                        <strong>UI/UX Design:</strong> Designed enrollment interfaces to improve usability.
                       </p>
                       <p className="project-description">
-                        <strong>Digital Marketing:</strong> Managed social media accounts by creating content calendars and posting updates. Designed social media templates and graphics to maintain brand consistency across platforms.
+                        <strong>Digital Marketing:</strong> Created marketing assets and managed social media content.
                       </p>
                       <div className="project-technologies">
                         <span className="tech-tag">PHP</span>
@@ -866,13 +890,13 @@ return (
                     </p>
                     <div className="project-details">
                       <p className="project-description">
-                        <strong>Project Leadership:</strong> Led front-end development and UI/UX design for a collaborative learning platform supporting real-time communication, task management, and file sharing for students and instructors.
+                        <strong>Project Leadership:</strong> Led frontend and UI/UX work for a collaborative learning platform.
                       </p>
                       <p className="project-description">
-                        <strong>Frontend Development:</strong> Built responsive and user-friendly interfaces using React, improving accessibility and user engagement across devices.
+                        <strong>Frontend Development:</strong> Built responsive React interfaces for students and instructors.
                       </p>
                       <p className="project-description">
-                        <strong>Feature Integration:</strong> Integrated key features including real-time collaboration, secure authentication, and organized file management, enhancing productivity and academic workflow.
+                        <strong>Feature Integration:</strong> Added real-time communication, authentication, task management, and file sharing.
                       </p>
                       <div className="project-technologies">
                         <span className="tech-tag">React</span>
@@ -1076,7 +1100,6 @@ return (
               </p>
               <p className="project-description1">
                 {projects[5].description}
-                A web-based collaborative drawing application that allows multiple users to draw and interact with each other in real-time.
               </p>
               <div className="project-technologies1">
                 {projects[5].technologies.map((tech, index) => (
@@ -1123,7 +1146,7 @@ return (
                 NLP-based News Classification System
               </p>
               <p className="project-description1">
-                A machine learning-based system that uses natural language processing (NLP) to classify news articles as fake or real.
+                {projects[6].description}
               </p>
               <div className="project-technologies1">
                 {projects[6].technologies.map((tech, index) => (

@@ -730,6 +730,14 @@ body {
   grid-auto-rows: minmax(180px, auto);
 }
 
+@media (min-width: 769px) {
+  .ai-tools-category {
+    grid-column: 1 / -1;
+    width: calc(50% - 10px);
+    justify-self: center;
+  }
+}
+
 /* Mobile responsive for technical skills */
 @media (max-width: 768px) {
   .technical-skills-grid {
@@ -800,6 +808,15 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.ai-tools-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ai-tools-skills .skill-item {
+  justify-content: center;
 }
 
 .skill-item {
@@ -2653,7 +2670,7 @@ body {
 .experience-company {
   font-family: 'Inter', sans-serif;
   font-size: 1rem;
-  color: #000000;
+  color: inherit;
   margin-bottom: 15px;
   font-weight: 500;
 }
@@ -2778,9 +2795,9 @@ body {
 
 .experience-company-date {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .experience-company-date .experience-company {
@@ -2789,7 +2806,7 @@ body {
 
 .experience-company-date .experience-date {
   font-size: 0.9rem;
-  color: #000000;
+  color: inherit;
   font-weight: 500;
 }
 
@@ -2903,6 +2920,19 @@ body {
   margin: 6px 0 10px;
   font-family: 'Inter', sans-serif;
   font-size: 0.95rem;
+}
+
+.project-link a {
+  color: #c4b5fd;
+  text-decoration: none;
+}
+
+.project-link a:hover {
+  text-decoration: underline;
+}
+
+.light .project-link a {
+  color: #7c3aed;
 }
 
 .project-description {
